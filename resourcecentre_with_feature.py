@@ -30,12 +30,6 @@ def count_available(items):
             count = count + 1
     return count
 
-#======================================
-# Todo: Menu options should have names 
-#======================================
-
-
-
 def menu():
     # Code smell: choice is vague, and the menu bounds/quit value are numeric literals.
     choice = -1
