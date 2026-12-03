@@ -21,8 +21,6 @@ laptops = [
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
 
-
-# ---- NEW FEATURE: count how many items are available ----
 def count_available(items):
     count = 0
     for item in items:
@@ -56,12 +54,10 @@ def menu():
 
 
 def go():
-    # Code smells: this long function handles every menu action; choice, t, and d
-    # are vague names, and the action branches repeat headers and item selection.
     choice = menu()
     while choice != 0:
 
-        if choice == 1:
+        def add_item():
             print_header("Add an item")
             print("\nItem types:")
             print("1. Digital Camera")
@@ -80,7 +76,7 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif choice == 2:
+        def display_items():
             print_header("Display available items")
             for item in cameras:
                 if item[2] == "Yes":
@@ -89,7 +85,7 @@ def go():
                 if item[2] == "Yes":
                     print(item[0], item[1])
 
-        elif choice == 3:
+        def loan_item():
             print_header("Loan an item")
             print("\nItem types:")
             print("1. Digital Camera")
@@ -123,7 +119,7 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif choice == 4:
+        def return_item():
             print_header("Return an item")
             print("\nItem types:")
             print("1. Digital Camera")
@@ -145,18 +141,28 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
-        elif choice == 5:
+        def display_counts():
             print_header("Items available")
             print("Cameras available:", count_available(cameras))
             print("Laptops available:", count_available(laptops))
-        else:
-            print("Invalid choice.")
 
-        choice = menu()
-
-    print("Good bye.")
-
-
-
-
+        def go():
+                choice = menu()
+                while choice != MENU_MIN:
+                    if choice == 1:
+                        add_item()
+                    elif choice == 2:
+                        display_items()
+                    elif choice == 3:
+                        loan_item()
+                    elif choice == 4:
+                        return_item()
+                    elif choice == 5:
+                        display_counts()
+                    else:
+                        print("Invalid choice.")
+                    choice = menu()
+                print("Good bye.")
+        
+    
 go()
